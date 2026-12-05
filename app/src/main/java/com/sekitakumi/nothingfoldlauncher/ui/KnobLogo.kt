@@ -18,21 +18,14 @@ enum class KnobLogo(
     YOUTUBE(
         packageName = "com.google.android.youtube",
         displayName = "YouTube",
-        pattern = listOf(
-            "#.....",
-            "###...",
-            "#####.",
-            "######",
-            "#####.",
-            "###...",
-            "#.....",
-        ),
+        pattern = PLAY_PATTERN,
+        cellDp = DOT_CELL_DP,
     ),
     KINDLE(
         packageName = "com.amazon.kindle",
         displayName = "Kindle",
         pattern = BOOK_PATTERN,
-        cellDp = BOOK_CELL_DP,
+        cellDp = DOT_CELL_DP,
     ),
     /** The lowercase "kindle" wordmark that preceded [KINDLE]'s book icon. To restore it, swap which entry is retired. */
     KINDLE_WORDMARK(
@@ -45,6 +38,27 @@ enum class KnobLogo(
 }
 
 fun knobLogoFor(packageName: String?): KnobLogo? = KnobLogo.values().firstOrNull { !it.retired && it.packageName == packageName }
+
+/** Dot grid pitch in dp shared by the home-knob icons, so their dots match in size and spacing. */
+private const val DOT_CELL_DP = 3.1f
+
+/** Play triangle (12x14). */
+private val PLAY_PATTERN = listOf(
+    "##..........",
+    "###.........",
+    "#####.......",
+    "#######.....",
+    "#########...",
+    "##########..",
+    "############",
+    "############",
+    "##########..",
+    "#########...",
+    "#######.....",
+    "#####.......",
+    "###.........",
+    "##..........",
+)
 
 /** Plain open book (23x16): two solid pages, a one-dot spine gap, gently arched page edges; traced from a reference image. */
 private val BOOK_PATTERN = listOf(
@@ -65,9 +79,6 @@ private val BOOK_PATTERN = listOf(
     "###########.###########",
     "##.......##.##.......##",
 )
-
-/** Grid pitch of the book icon in dp; finer than the play logo so the arched edges read. */
-private const val BOOK_CELL_DP = 3.1f
 
 /** Dim "+" shown on a home knob that has no app yet; tapping it opens the app picker. */
 val EMPTY_KNOB_PATTERN = listOf(
