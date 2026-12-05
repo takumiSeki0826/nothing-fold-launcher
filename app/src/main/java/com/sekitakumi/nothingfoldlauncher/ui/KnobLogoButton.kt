@@ -20,7 +20,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 private const val LOGO_SPAN_FRACTION = 0.45f
-private const val LOGO_DOT_RADIUS_FRACTION = 0.32f
 private const val PRESSED_ALPHA = 0.5f
 
 /**
@@ -72,7 +71,7 @@ private fun DrawScope.drawLogoDots(rows: List<String>, color: Color, fixedCellPx
             if (rows[r][c] == '#') {
                 drawCircle(
                     color = color,
-                    radius = cell * LOGO_DOT_RADIUS_FRACTION,
+                    radius = cell * FINE_DOT_RADIUS_FRACTION,
                     center = Offset(originX + (c + 0.5f) * cell, originY + (r + 0.5f) * cell),
                 )
             }

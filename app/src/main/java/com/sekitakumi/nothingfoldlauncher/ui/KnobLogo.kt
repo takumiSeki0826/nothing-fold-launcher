@@ -19,13 +19,13 @@ enum class KnobLogo(
         packageName = "com.google.android.youtube",
         displayName = "YouTube",
         pattern = PLAY_PATTERN,
-        cellDp = DOT_CELL_DP,
+        cellDp = FINE_DOT_PITCH_DP,
     ),
     KINDLE(
         packageName = "com.amazon.kindle",
         displayName = "Kindle",
         pattern = BOOK_PATTERN,
-        cellDp = DOT_CELL_DP,
+        cellDp = FINE_DOT_PITCH_DP,
     ),
     /** The lowercase "kindle" wordmark that preceded [KINDLE]'s book icon. To restore it, swap which entry is retired. */
     KINDLE_WORDMARK(
@@ -38,9 +38,6 @@ enum class KnobLogo(
 }
 
 fun knobLogoFor(packageName: String?): KnobLogo? = KnobLogo.values().firstOrNull { !it.retired && it.packageName == packageName }
-
-/** Dot grid pitch in dp shared by the home-knob icons, so their dots match in size and spacing. */
-private const val DOT_CELL_DP = 3.1f
 
 /** Play triangle (12x14). */
 private val PLAY_PATTERN = listOf(
