@@ -35,12 +35,29 @@ class KnobLogoTest {
     }
 
     @Test
-    fun `kindle is a book icon on a finer fixed grid than the play logo`() {
+    fun `kindle is a book icon on a fine fixed grid`() {
         val rows = KnobLogo.KINDLE.pattern
         assertEquals(23, rows.first().length)
         assertTrue(rows.size in 14..18)
         assertTrue(KnobLogo.KINDLE.cellDp in 0.1f..KnobLogo.KINDLE_WORDMARK.cellDp)
-        assertEquals(0f, KnobLogo.YOUTUBE.cellDp, 0f)
+    }
+
+    @Test
+    fun `youtube play logo shares the kindle dot pitch`() {
+        assertEquals(KnobLogo.KINDLE.cellDp, KnobLogo.YOUTUBE.cellDp, 0f)
+    }
+
+    @Test
+    fun `youtube play logo stays a vertically symmetric triangle of its former size`() {
+        val rows = KnobLogo.YOUTUBE.pattern
+        assertEquals(14, rows.size)
+        assertEquals(12, rows.first().length)
+        assertEquals(rows, rows.reversed())
+        // Each row is one solid run from the left edge, widening toward the tip.
+        assertTrue(rows.all { it.matches(Regex("#+\\.*")) })
+        val widths = rows.take(7).map { row -> row.count { it == '#' } }
+        assertEquals(widths.sorted().distinct(), widths)
+        assertEquals(12, widths.last())
     }
 
     @Test
